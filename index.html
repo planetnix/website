@@ -543,29 +543,18 @@ body > .container > .content {
 .speakers-grid {
     position: relative;
     z-index: 10;
-    margin: 0 19%;
+    margin: 0 5%;
 
-    display: grid;
-    /* auto-fit collapses empty tracks so a short line-up stays centered */
-    grid-template-columns: repeat(auto-fit, minmax(0, 33%));
-    grid-template-rows: auto;
+    /* Fixed-width cards that wrap and center, so any number of speakers
+       (including a short last row) stays centered. */
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
 }
 
-@media (max-width: 1024px) {
-    .speakers-grid {
-        grid-template-columns: repeat(auto-fit, minmax(0, 50%));
-    }
-}
-
-@media (max-width: 768px) {
-    .speakers-grid {
-        grid-template-columns: 100%;
-    }
-}
-
 .speakers-grid > div {
-    margin: 1.2em;
+    flex: 0 0 200px;
+    margin: 1.2em 12px;
     text-align: center;
 }
 
@@ -881,6 +870,14 @@ footer {
             </picture>
             <h3>David Nalley</h3>
             <div>Director of Developer Experience at AWS</div>
+          </div>
+          <div>
+            <picture>
+              <source srcset="assets/images/generated/speaker_amin_karbas.webp" type="image/webp">
+              <img src="assets/images/speaker_amin_karbas.png" loading="lazy" alt="Amin Karbas" width="180" height="180">
+            </picture>
+            <h3>Amin Karbas</h3>
+            <div>Member of Technical Staff at ResolveAI</div>
           </div>
           <div>
             <picture>
